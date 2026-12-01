@@ -4,7 +4,7 @@ window.MATHLINGO_DATA = {
   "chapters": [
     {
       "id": 1,
-      "en": "Trigonometric Functions and Trigonometric Equations",
+      "en": "TRIGONOMETRIC FUNCTIONS & EQUATIONS",
       "vi": "Hàm số lượng giác và phương trình lượng giác",
       "lessons": [
         {
@@ -35,7 +35,7 @@ window.MATHLINGO_DATA = {
     },
     {
       "id": 2,
-      "en": "Sequences, Arithmetic Sequences and Geometric Sequences",
+      "en": "SEQUENCES & PROGRESSIONS",
       "vi": "Dãy số, cấp số cộng và cấp số nhân",
       "lessons": [
         {
@@ -60,7 +60,7 @@ window.MATHLINGO_DATA = {
     },
     {
       "id": 3,
-      "en": "Measures of Central Tendency for Grouped Data",
+      "en": "GROUPED DATA & STATISTICS",
       "vi": "Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
       "lessons": [
         {
@@ -79,7 +79,7 @@ window.MATHLINGO_DATA = {
     },
     {
       "id": 4,
-      "en": "Parallel Relationships in Space",
+      "en": "PARALLELISM IN SPACE",
       "vi": "Quan hệ song song trong không gian",
       "lessons": [
         {
@@ -116,7 +116,7 @@ window.MATHLINGO_DATA = {
     },
     {
       "id": 5,
-      "en": "Limits and Continuous Functions",
+      "en": "LIMITS & CONTINUITY",
       "vi": "Giới hạn và hàm số liên tục",
       "lessons": [
         {
@@ -228,7 +228,7 @@ window.MATHLINGO_DATA = {
       "en": "Quadrant",
       "vi": "Góc phần tư",
       "def": "Four congruent regions of the coordinate plane numbered \\(\\text{I, II, III, IV}\\) in counterclockwise order",
-      "ex": "The point $(2, 3)$ is in the first quadrant.",
+      "ex": "The point (2, 3) is in the first quadrant.",
       "ipa": "/ˈkwɑːdrənt/"
     },
     {
@@ -254,7 +254,7 @@ window.MATHLINGO_DATA = {
       "lesson": 2,
       "en": "Double-angle formula",
       "vi": "Công thức nhân đôi",
-      "def": "\\(\\sin 2a = 2\\sin a \\cdot \\cos a\\); \\(\\cos 2a = \\cos^2 a - \\sin^2 a = 2\\cos^2 a - 1 = 1 - 2\\sin^2 a\\); \\(\\tan 2a = \\frac{2\\tan a}{1 - \\tan^2 a}\\)",
+      "def": "\\(\\sin 2a = 2\\sin a \\cdot \\cos a\\); \n\\(\\cos 2a = \\cos^2 a - \\sin^2 a = 2\\cos^2 a - 1 = 1 - 2\\sin^2 a\\); \n\\(\\tan 2a = \\frac{2\\tan a}{1 - \\tan^2 a}\\)",
       "ex": "",
       "ipa": "/ˈdʌbl ˈæŋɡl ˈfɔːrmjələ/"
     },
@@ -263,7 +263,7 @@ window.MATHLINGO_DATA = {
       "lesson": 2,
       "en": "Power-reduction formula",
       "vi": "Công thức hạ bậc",
-      "def": "Formulas expressing squared trigonometric terms linearly in terms of double angles: \\(\\cos^2 a = \\frac{1 + \\cos 2a}{2}; \\ \\sin^2 a = \\frac{1 - \\cos 2a}{2}\\).",
+      "def": "Formulas expressing squared trigonometric terms linearly in terms of double angles: \n\\(\\cos^2 a = \\frac{1 + \\cos 2a}{2}; \n\\ \\sin^2 a = \\frac{1 - \\cos 2a}{2}\\).",
       "ex": "\\(\\cos^2\\left(\\frac{\\pi}{8}\\right) = \\frac{1 + \\cos\\left(\\frac{\\pi}{4}\\right)}{2} = \\frac{2 + \\sqrt{2}}{4}\\).",
       "ipa": "/ˈpaʊər rɪˈdʌkʃn ˈfɔːrmjələ/"
     },
@@ -272,7 +272,7 @@ window.MATHLINGO_DATA = {
       "lesson": 2,
       "en": "Product-to-sum formula",
       "vi": "Công thức biến đổi tích thành tổng",
-      "def": "\\(\\cos a \\cdot \\cos b = \\frac{1}{2}[\\cos(a - b) + \\cos(a + b)]\\); \\(\\sin a \\cdot \\sin b = \\frac{1}{2}[\\cos(a - b) - \\cos(a + b)]\\); \\(\\sin a \\cdot \\cos b = \\frac{1}{2}[\\sin(a - b) + \\sin(a + b)]\\)",
+      "def": "\\(\\cos a \\cdot \\cos b = \\frac{1}{2}[\\cos(a - b) + \\cos(a + b)]\\); \n\\(\\sin a \\cdot \\sin b = \\frac{1}{2}[\\cos(a - b) - \\cos(a + b)]\\); \n\\(\\sin a \\cdot \\cos b = \\frac{1}{2}[\\sin(a - b) + \\sin(a + b)]\\)",
       "ex": "\\(\\cos 75^\\circ \\cdot \\cos 15^\\circ = \\frac{1}{2}(\\cos 60^\\circ + \\cos 90^\\circ) = \\frac{1}{4}\\).",
       "ipa": "/ˈprɑːdʌkt tuː sʌm ˈfɔːrmjələ/"
     },
@@ -281,7 +281,7 @@ window.MATHLINGO_DATA = {
       "lesson": 2,
       "en": "Sum-to-product formula",
       "vi": "Công thức biến đổi tổng thành tích",
-      "def": "\\(\\cos u + \\cos v = 2\\cos\\left(\\frac{u+v}{2}\\right) \\cdot \\cos\\left(\\frac{u-v}{2}\\right)\\);\n \\(\\cos u - \\cos v = -2\\sin\\left(\\frac{u+v}{2}\\right) \\cdot \\sin\\left(\\frac{u-v}{2}\\right)\\); \n\\(\\sin u + \\sin v = 2\\sin\\left(\\frac{u+v}{2}\\right) \\cdot \\cos\\left(\\frac{u-v}{2}\\right)\\)",
+      "def": "\\(\\cos u + \\cos v = 2\\cos\\left(\\frac{u+v}{2}\\right) \\cdot \\cos\\left(\\frac{u-v}{2}\\right)\\);\n\\(\\cos u - \\cos v = -2\\sin\\left(\\frac{u+v}{2}\\right) \\cdot \\sin\\left(\\frac{u-v}{2}\\right)\\); \n\\(\\sin u + \\sin v = 2\\sin\\left(\\frac{u+v}{2}\\right) \\cdot \\cos\\left(\\frac{u-v}{2}\\right)\\)",
       "ex": "\\(\\sin\\frac{\\pi}{9} + \\sin\\frac{7\\pi}{9} = 2\\sin\\frac{4\\pi}{9} \\cdot \\cos\\frac{\\pi}{3} = \\sin\\frac{4\\pi}{9}\\)",
       "ipa": "/sʌm tuː ˈprɑːdʌkt ˈfɔːrmjələ/"
     },
@@ -299,8 +299,8 @@ window.MATHLINGO_DATA = {
       "lesson": 3,
       "en": "Domain",
       "vi": "Tập xác định",
-      "def": "The set of values of \\(x\\) for which the function is defined. The domain of \\(y = \\sin x\\) and \\(y = \\cos x\\) is \\(\\mathbb{R}\\).",
-      "ex": "The set of values of \\(x\\) for which the function is defined. The domain of \\(y = \\sin x\\) and \\(y = \\cos x\\) is \\(\\mathbb{R}\\).",
+      "def": "The set of values of \\(x\\) for which the function is defined.",
+      "ex": "The domain of \\(y = \\sin x\\) and \\(y = \\cos x\\) is \\(\\mathbb{R}\\).",
       "ipa": "/doʊˈmeɪn/"
     },
     {
@@ -2553,7 +2553,7 @@ window.MATHLINGO_DATA = {
     "1": [
       {
         "title": "Lesson 1. Part 1: Directed angles and Chasles' relation",
-        "url": "https://youtu.be/15WQ1D04yoQ",
+        "url": "https://youtu.be/lOm3VXb2f2Y",
         "description": ""
       },
       {
@@ -2563,7 +2563,7 @@ window.MATHLINGO_DATA = {
       },
       {
         "title": "Lesson 1. Part 3. UnitCircle and Trigonometric values",
-        "url": "https://youtu.be/55awQeh1qok",
+        "url": "https://youtu.be/t_ukLWgodzk",
         "description": ""
       },
       {
@@ -2594,8 +2594,28 @@ window.MATHLINGO_DATA = {
     ],
     "2": [
       {
-        "title": "New Video Lesson",
-        "url": "",
+        "title": "Lesson 5.  Part 1:  Sequences (or number sequences)",
+        "url": "https://youtu.be/xV_NduTwbf8",
+        "description": ""
+      },
+      {
+        "title": "Lesson 5.  Part 2",
+        "url": "https://youtu.be/MHmBA32ECsY",
+        "description": ""
+      },
+      {
+        "title": "Lesson6.  Arithmetic Sequence",
+        "url": "https://youtu.be/3NpQBdP3Gj4",
+        "description": ""
+      },
+      {
+        "title": "Lesson7.  Geometric Sequence",
+        "url": "https://youtu.be/gvF2nEmG4sI",
+        "description": ""
+      },
+      {
+        "title": "Lesson 7. Geometric Series Ex2.32",
+        "url": "https://youtu.be/TnlKWpuIgrE",
         "description": ""
       }
     ],
