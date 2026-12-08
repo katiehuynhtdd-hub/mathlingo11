@@ -263,11 +263,90 @@ window.mlCreate = async ev => {
   A.busy = ''; rerender();
 };
 
+/* ---------- nhập danh sách từ file ---------- */
+const HEADER = ['Tên đăng nhập', 'Họ và tên', 'Lớp', 'Mật khẩu (bỏ trống = tự tạo)'];
+function isHeaderRow(cells) {
+  const a = normalizeSearch(cells[0] || '');
+  return a.includes('ten dang nhap') || a === 'username' || a.includes('tai khoan');
+}
+/* Các dòng hợp lệ của ô danh sách (bỏ dòng trống, dòng ghi chú # và dòng tiêu đề). */
+function bulkRows(text) {
+  return String(text || '').split(/\r?\n/).map(l => l.trim())
+    .filter(l => l && !l.startsWith('#') && !isHeaderRow(l.split(/[,;\t]/).map(x => x.trim())));
+}
+function parseCsv(text) {
+  text = text.replace(/^\ufeff/, '');
+  const first = text.split(/\r?\n/)[0] || '';
+  const d = (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : (first.includes('\t') ? '\t' : ',');
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === d) { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+function rowsToText(rows) {
+  return rows.map(r => r.slice(0, 4).map(x => String(x ?? '').replace(/[,;\t\r\n]+/g, ' ').trim()))
+    .filter(r => r.some(Boolean) && !isHeaderRow(r))
+    .map(r => { while (r.length && !r[r.length - 1]) r.pop(); return r.join(', '); })
+    .join('\n');
+}
+function loadSheetJs() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((ok, fail) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+    sc.onload = () => ok(window.XLSX); sc.onerror = () => fail(new Error('Không tải được thư viện đọc Excel (kiểm tra mạng).'));
+    document.head.appendChild(sc);
+  });
+}
+window.mlBulkText = v => {
+  A.bulkText = v;
+  const el = document.getElementById('ml-bulk-count');
+  if (el) { const n = bulkRows(v).length; el.textContent = n ? `${n} người trong danh sách.` : ''; }
+};
+window.mlTemplate = async () => {
+  const rows = [HEADER, ['an.nguyen', 'Nguyễn Văn An', '11A1', ''], ['binh.tran', 'Trần Thị Bình', '11A1', 'matkhau123'], ['chi.le', 'Lê Minh Chi', '11A2', '']];
+  try {
+    const X = await loadSheetJs();
+    const ws = X.utils.aoa_to_sheet(rows);
+    ws['!cols'] = [{ wch: 18 }, { wch: 26 }, { wch: 8 }, { wch: 28 }];
+    const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, 'Danh sach');
+    X.writeFile(wb, 'MathLingo-mau-tao-tai-khoan.xlsx');
+  } catch (e) {
+    downloadCsv(rows, 'MathLingo-mau-tao-tai-khoan.csv');
+  }
+};
+window.mlImportFile = async input => {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  try {
+    let rows;
+    if (/\.(xlsx|xls)$/i.test(f.name)) {
+      const X = await loadSheetJs();
+      const wb = X.read(await f.arrayBuffer(), { type: 'array' });
+      rows = X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' });
+    } else {
+      rows = parseCsv(await f.text());
+    }
+    A.bulkText = rowsToText(rows);
+    const n = bulkRows(A.bulkText).length;
+    setMsg(n ? 'ok' : 'err', n ? `Đã đọc ${n} người từ file “${f.name}”. Kiểm tra danh sách rồi bấm “Tạo các tài khoản”.` : `Không tìm thấy dòng nào trong file “${f.name}”.`);
+  } catch (e) { setMsg('err', 'Không đọc được file: ' + errText(e)); }
+  input.value = '';
+  rerender();
+};
+
 window.mlBulk = async () => {
   const text = document.getElementById('ml-bulk')?.value || '';
   const role = isAdmin() ? (document.getElementById('ml-bulk-role')?.value || 'student') : 'student';
   const teacherUid = document.getElementById('ml-bulk-teacher')?.value || '';
-  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('#'));
+  const lines = bulkRows(text);
   if (!lines.length) { setMsg('err', 'Chưa có dòng nào để tạo.'); rerender(); return; }
   const fails = []; let ok = 0;
   for (let i = 0; i < lines.length; i++) {
@@ -283,6 +362,7 @@ window.mlBulk = async () => {
     }
   }
   A.busy = '';
+  if (!fails.length) A.bulkText = '';
   setMsg(fails.length ? 'err' : 'ok', `Đã tạo ${ok}/${lines.length} tài khoản.` + (fails.length ? ' Lỗi: ' + fails.join(' | ') : ''));
   A.users = null; queueLoad();
   rerender();
@@ -566,7 +646,16 @@ function renderBulk() {
       ${isAdmin() ? `<label>Vai trò <select class="select" id="ml-bulk-role" onchange="document.getElementById('ml-bulk-teacher').disabled=this.value!=='student'"><option value="student">Học sinh</option><option value="teacher">Giáo viên</option></select></label>
       <label>Giáo viên phụ trách <select class="select" id="ml-bulk-teacher">${teacherOptions('')}</select></label>` : ''}
     </div>
-    <textarea id="ml-bulk" class="input ml-textarea" rows="9" spellcheck="false" placeholder="an.nguyen, Nguyễn Văn An, 11A1&#10;binh.tran, Trần Thị Bình, 11A1, matkhau123&#10;chi.le, Lê Minh Chi, 11A2"></textarea>
+    <div class="ml-filebar">
+      <div><b>Cách 1 — dùng file Excel:</b> tải file mẫu, điền danh sách (mỗi người một dòng), lưu lại rồi chọn file.</div>
+      <div class="ml-filebtns">
+        <button type="button" class="btn outline" onclick="mlTemplate()">⬇ Tải file mẫu (Excel)</button>
+        <label class="btn secondary ml-filepick">📂 Chọn file danh sách (.xlsx, .csv)<input type="file" accept=".xlsx,.xls,.csv,.txt" onchange="mlImportFile(this)" hidden></label>
+      </div>
+    </div>
+    <p class="small"><b>Cách 2 — dán trực tiếp</b> vào ô dưới. Kiểm tra lại danh sách trước khi bấm “Tạo các tài khoản”.</p>
+    <textarea id="ml-bulk" class="input ml-textarea" rows="9" spellcheck="false" oninput="mlBulkText(this.value)" placeholder="an.nguyen, Nguyễn Văn An, 11A1&#10;binh.tran, Trần Thị Bình, 11A1, matkhau123&#10;chi.le, Lê Minh Chi, 11A2">${esc(A.bulkText || '')}</textarea>
+    <p class="small" id="ml-bulk-count">${bulkRows(A.bulkText || '').length ? `${bulkRows(A.bulkText).length} người trong danh sách.` : ''}</p>
     <div class="ml-actions"><button class="btn" onclick="mlBulk()" ${A.busy ? 'disabled' : ''}>Tạo các tài khoản</button></div>
     <p class="small">Firebase giới hạn số tài khoản tạo mới từ một địa chỉ IP trong một giờ; nếu gặp thông báo giới hạn, đợi khoảng một giờ rồi chạy tiếp các dòng còn lại.</p></div>`;
 }
