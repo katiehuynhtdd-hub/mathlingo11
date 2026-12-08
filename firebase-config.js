@@ -1,23 +1,16 @@
-/* MathLingo · Cấu hình tài khoản (Firebase)
-   1) Tạo project tại https://console.firebase.google.com
-   2) Project settings → Your apps → Web app (</>) → sao chép firebaseConfig vào đây.
-   3) Xem HUONG-DAN-TAI-KHOAN.md để bật Authentication, Firestore và dán firestore.rules.
-   Để trống apiKey thì trang vẫn chạy bình thường ở chế độ khách (không có đăng nhập). */
+/* MathLingo · Cấu hình tài khoản (Firebase) — project mathlingo-f3a6e */
 window.MATHLINGO_FIREBASE = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyAgUBMoz0RHqLB1KjVrg7s6rH-A_3m7t74",
+  authDomain: "mathlingo-f3a6e.firebaseapp.com",
+  projectId: "mathlingo-f3a6e",
+  storageBucket: "mathlingo-f3a6e.firebasestorage.app",
+  messagingSenderId: "667132844420",
+  appId: "1:667132844420:web:1de01fa8ce3e05654ee5d1"
 };
 
 window.MATHLINGO_AUTH = {
-  /* Tên đăng nhập được đổi thành email nội bộ: an.nguyen → an.nguyen@mathlingo.com.vn
-     (không gửi thư thật, chỉ để Firebase nhận dạng). */
+  /* Tên đăng nhập của giáo viên, học sinh được đổi thành email nội bộ: an.nguyen → an.nguyen@mathlingo.com.vn */
   emailDomain: "mathlingo.com.vn",
-  /* Email tài khoản quản trị (tạo trong Firebase → Authentication → Users).
-     Phải khớp với email ghi trong hàm isBootstrapAdmin() của firestore.rules.
-     Khi đăng nhập trên trang, gõ đầy đủ email này vào ô "Tên đăng nhập". */
+  /* Email quản trị — đăng nhập trên trang bằng đầy đủ email này. Phải khớp firestore.rules. */
   adminEmail: "thaohuynhthithu0612@gmail.com"
 };
