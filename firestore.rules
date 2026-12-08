@@ -1,0 +1,68 @@
+rules_version = '2';
+// MathLingo · Quy tắc bảo mật Firestore
+// Dán toàn bộ file này vào Firebase Console → Firestore Database → Rules → Publish.
+// Email quản trị trong hàm isBootstrapAdmin() phải khớp adminEmail trong firebase-config.js.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function profilePath(uid) { return /databases/$(database)/documents/users/$(uid); }
+    function hasProfile() { return signedIn() && exists(profilePath(request.auth.uid)); }
+    function me() { return get(profilePath(request.auth.uid)).data; }
+    function active() { return hasProfile() && me().disabled != true; }
+    function isAdmin() { return active() && me().role == 'admin'; }
+    function isTeacher() { return active() && me().role == 'teacher'; }
+    function isBootstrapAdmin() {
+      return signedIn() && request.auth.token.email == 'thaohuynhthithu0612@gmail.com';
+    }
+    function validProfile(d) {
+      return d.username is string && d.username.size() >= 3 && d.username.size() <= 30
+        && d.role in ['admin', 'teacher', 'student']
+        && d.displayName is string && d.className is string && d.teacherUid is string
+        && d.disabled is bool;
+    }
+
+    // Hồ sơ người dùng: users/{uid}
+    match /users/{uid} {
+      allow read: if signedIn() && (
+        request.auth.uid == uid
+        || isAdmin()
+        || (isTeacher() && resource.data.teacherUid == request.auth.uid)
+      );
+
+      allow create: if validProfile(request.resource.data) && (
+        // Quản trị viên tạo giáo viên / học sinh
+        isAdmin()
+        // Giáo viên chỉ tạo học sinh cho chính mình
+        || (isTeacher() && request.resource.data.role == 'student'
+            && request.resource.data.teacherUid == request.auth.uid)
+        // Lần đăng nhập đầu tiên của tài khoản quản trị gốc
+        || (isBootstrapAdmin() && request.auth.uid == uid && request.resource.data.role == 'admin')
+      );
+
+      allow update: if
+        (isAdmin() && validProfile(request.resource.data)
+          && request.resource.data.username == resource.data.username)
+        || (isTeacher() && resource.data.role == 'student'
+            && resource.data.teacherUid == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'className', 'disabled']))
+        || (request.auth.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastLogin']));
+
+      allow delete: if isAdmin() && request.auth.uid != uid;
+    }
+
+    // Tiến độ luyện tập: progress/{username}
+    match /progress/{username} {
+      allow read: if signedIn() && (
+        (hasProfile() && me().username == username)
+        || isAdmin()
+        || (isTeacher() && get(profilePath(resource.data.uid)).data.teacherUid == request.auth.uid)
+      );
+      allow create, update: if active() && me().username == username
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.username == username;
+      allow delete: if isAdmin();
+    }
+  }
+}
