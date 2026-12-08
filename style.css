@@ -132,3 +132,22 @@ body{background:#f8fafc;color:var(--ink)}
 .ml-setup p{margin:6px 0}.ml-setup ol{margin:6px 0 4px;padding-left:20px}.ml-setup code{background:#fff;border:1px solid #edd9a3;border-radius:5px;padding:0 5px;overflow-wrap:anywhere}
 .ml-filebar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#f3faff;border:1px solid #cfe7f7;border-radius:12px;padding:14px 16px;margin:14px 0 10px;font-size:13px;color:#2a4d68}
 .ml-filebtns{display:flex;gap:8px;flex-wrap:wrap}.ml-filepick{cursor:pointer}
+
+/* Posts / announcements */
+.ml-postwrap{max-width:900px;margin:0 auto}
+.ml-post{margin-bottom:16px}.ml-post.is-pinned{border-color:#f2cf7a;background:#fffdf6}
+.ml-posthead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ml-posthead h3{margin:2px 0 4px;font-size:20px;color:var(--deep)}.ml-posthead .small{margin:0}
+.ml-pin{display:inline-block;font-size:11px;font-weight:800;color:#8a5a00;background:#fff1cc;border-radius:6px;padding:2px 8px;margin-bottom:4px}
+.ml-postbody{font-size:15px;line-height:1.8;color:#24405f;margin-top:12px;overflow-wrap:anywhere}
+.ml-postimg{display:block;max-width:100%;max-height:420px;object-fit:contain;border-radius:12px;border:1px solid #e3edf5;margin:14px 0 0}
+.ml-more{border:0;background:none;color:#087cbe;font-weight:800;padding:8px 0;font-size:13px}
+.ml-postfoot{margin-top:10px}
+.ml-span2{grid-column:1/-1}.ml-check{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700;color:#3b5672}
+.ml-homeposts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ml-homepost{cursor:pointer;padding:18px 20px;transition:.15s}.ml-homepost:hover{border-color:#42b1ef;transform:translateY(-2px)}
+.ml-homepost h3{margin:2px 0 4px;font-size:16px;color:var(--deep);line-height:1.35}.ml-homepost .small{margin:0 0 8px}
+.ml-snippet{margin:0;font-size:13px;color:#53657e;line-height:1.6}
+@media(max-width:860px){.ml-homeposts{grid-template-columns:1fr}}
+@media(max-width:580px){.ml-posthead{flex-direction:column}}
+.ml-postwrap .chaptertop{margin-bottom:20px}

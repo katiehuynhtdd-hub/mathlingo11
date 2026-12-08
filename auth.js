@@ -152,6 +152,7 @@ async function loadProfile(fbUser) {
 }
 
 function resetSession() {
+  P.list = null; P.editing = null; P.expanded = new Set();
   A.users = null; A.progress = {}; A.created = []; A.editing = null; A.detail = null;
   A.view = 'list'; A.filter = { role: 'all', cls: 'all', q: '' };
 }
@@ -163,6 +164,7 @@ function startAuthListener() {
       st.progress = guestProgress();
       if (['manage', 'account'].includes(st.tab)) st.tab = 'login';
       rerender();
+      loadPosts();
       return;
     }
     try {
@@ -177,6 +179,7 @@ function startAuthListener() {
       st.tab = 'login';
     }
     rerender();
+    loadPosts();
   });
 }
 
@@ -444,8 +447,9 @@ window.mlChangePass = async ev => {
 
 /* ---------- giao diện ---------- */
 function navButtons() {
-  if (!A.user) return `<button class="ml-navlogin ${st.tab === 'login' ? 'active' : ''}" onclick="mlGo('login')">🔐 Đăng nhập</button>`;
-  let out = '';
+  const posts = fbState === 'ready' ? nav('📰 Bài viết', "mlGo('posts')", st.tab === 'posts') : '';
+  if (!A.user) return posts + `<button class="ml-navlogin ${st.tab === 'login' ? 'active' : ''}" onclick="mlGo('login')">🔐 Đăng nhập</button>`;
+  let out = posts;
   if (isAdmin()) out += nav('⚙️ Quản trị', "mlGo('manage','list')", st.tab === 'manage');
   if (isTeacher()) out += nav('👩‍🏫 Lớp của tôi', "mlGo('manage','list')", st.tab === 'manage');
   out += nav('👤 ' + esc(A.user.displayName || A.user.username), "mlGo('account')", st.tab === 'account');
@@ -688,15 +692,138 @@ function renderStudent() {
     ${chapters}`;
 }
 
+
+/* ================= Bài viết / thông báo =================
+   Quản trị: đăng, sửa, xóa mọi bài, ghim bài. Giáo viên: đăng, sửa, xóa bài của mình.
+   Học sinh, khách: xem. audience: 'public' (mọi người) | 'members' (người đã đăng nhập). */
+const P = { list: null, loading: false, editing: null, expanded: new Set() };
+const canWritePosts = () => canManage();
+const canEditPost = p => isAdmin() || (isTeacher() && p.authorUid === A.user.uid);
+async function loadPosts() {
+  if (!db || P.loading) return;
+  P.loading = true;
+  try {
+    const q = A.user ? collection(db, 'posts') : query(collection(db, 'posts'), where('audience', '==', 'public'));
+    const snap = await getDocs(q);
+    P.list = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (b.pinned === true) - (a.pinned === true) || tsToMs(b.createdAt) - tsToMs(a.createdAt));
+  } catch (e) { console.warn('Không tải được bài viết', e); P.list = P.list || []; }
+  P.loading = false;
+  rerender();
+}
+function postBody(p, full) {
+  let body = String(p.body || '');
+  const long = body.length > 700 && !full;
+  if (long) body = body.slice(0, 650).replace(/\s+\S*$/, '') + '…';
+  let html = fmt(body).replace(/(https?:\/\/[^\s<]+)/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+  return { html, long };
+}
+function audienceBadge(p) {
+  return p.audience === 'members' ? '<span class="ml-badge off">🔒 Chỉ thành viên</span>' : '<span class="ml-badge on">🌐 Công khai</span>';
+}
+function postCard(p) {
+  const full = P.expanded.has(p.id), b = postBody(p, full);
+  const img = /^https:\/\//.test(p.imageUrl || '') ? `<img class="ml-postimg" src="${esc(p.imageUrl)}" alt="" loading="lazy">` : '';
+  const edited = tsToMs(p.updatedAt) && tsToMs(p.updatedAt) - tsToMs(p.createdAt) > 60000 ? ' · đã sửa' : '';
+  return `<article class="panel ml-post${p.pinned ? ' is-pinned' : ''}" id="post-${esc(p.id)}">
+    <div class="ml-posthead">
+      <div>${p.pinned ? '<span class="ml-pin">📌 Ghim</span>' : ''}<h3>${esc(p.title)}</h3>
+        <p class="small">${esc(p.authorName || '')} <span class="ml-role ${esc(p.authorRole || '')}">${ROLE_VI[p.authorRole] || ''}</span> · ${fmtTime(tsToMs(p.createdAt))}${edited}${p.className ? ` · Lớp ${esc(p.className)}` : ''}</p></div>
+      ${A.user && canEditPost(p) ? `<div class="ml-rowact"><button onclick="mlEditPost('${esc(p.id)}')">Sửa</button><button class="danger" onclick="mlDeletePost('${esc(p.id)}')">Xóa</button></div>` : ''}
+    </div>
+    ${img}<div class="ml-postbody">${b.html}</div>
+    ${b.long || full ? `<button class="ml-more" onclick="mlTogglePost('${esc(p.id)}')">${full ? 'Thu gọn ▲' : 'Xem thêm ▼'}</button>` : ''}
+    ${canWritePosts() ? `<div class="ml-postfoot">${audienceBadge(p)}</div>` : ''}
+  </article>`;
+}
+function postEditor() {
+  const p = P.editing === 'new' ? { title: '', body: '', audience: 'public', className: '', pinned: false, imageUrl: '' } : (P.list || []).find(x => x.id === P.editing);
+  if (!p) return '';
+  return `<div class="panel ml-editpanel" id="ml-post-editor"><h3>${P.editing === 'new' ? '✏️ Viết bài mới' : '✏️ Sửa bài viết'}</h3>
+    <form onsubmit="mlSavePost(event)" class="ml-grid2">
+      <label class="ml-field ml-span2"><span>Tiêu đề</span><input class="input" name="title" required maxlength="200" value="${esc(p.title)}" placeholder="vd: Lịch kiểm tra Chương 2"></label>
+      <label class="ml-field"><span>Ai được xem</span><select class="select" name="audience">
+        <option value="public" ${p.audience !== 'members' ? 'selected' : ''}>🌐 Công khai — mọi người xem được</option>
+        <option value="members" ${p.audience === 'members' ? 'selected' : ''}>🔒 Chỉ người đã đăng nhập</option></select></label>
+      <label class="ml-field"><span>Lớp (để trống = tất cả)</span><input class="input" name="className" maxlength="30" value="${esc(p.className)}" placeholder="11B3"></label>
+      <label class="ml-field ml-span2"><span>Ảnh minh họa (không bắt buộc) — dán đường link ảnh bắt đầu bằng https://</span><input class="input" name="imageUrl" maxlength="500" value="${esc(p.imageUrl)}" placeholder="https://…/anh.png"></label>
+      <label class="ml-field ml-span2"><span>Nội dung</span><textarea class="input ml-textarea" name="body" rows="12" maxlength="20000" required placeholder="Viết nội dung bài… Xuống dòng bình thường. Công thức toán viết trong \\( ... \\), ví dụ \\(u_n = u_1 + (n-1)d\\). Đường link https://… tự thành liên kết.">${esc(p.body)}</textarea></label>
+      ${isAdmin() ? `<label class="ml-check ml-span2"><input type="checkbox" name="pinned" ${p.pinned ? 'checked' : ''}> 📌 Ghim bài này lên đầu</label>` : ''}
+      <div class="ml-actions"><button class="btn" type="submit" ${P.saving ? 'disabled' : ''}>${P.saving ? 'Đang lưu…' : (P.editing === 'new' ? 'Đăng bài' : 'Lưu thay đổi')}</button><button class="btn outline" type="button" onclick="mlCancelPost()">Hủy</button></div>
+    </form></div>`;
+}
+function renderPosts() {
+  if (fbState !== 'ready') return `<h1>Bài viết</h1><div class="empty">Chức năng bài viết cần kết nối Firebase.</div>`;
+  if (P.list === null) { if (!P.loading) setTimeout(loadPosts, 0); }
+  const list = P.list || [];
+  return `<div class="ml-wrap ml-postwrap"><div class="crumb"><button onclick="home()">Home</button> / Bài viết</div>
+    <div class="chaptertop"><div><h1>📰 Bài viết & thông báo</h1><p>${canWritePosts() ? 'Đăng thông báo, bài học thêm, tài liệu cho học sinh.' : 'Thông báo và bài viết từ thầy cô.'}</p></div>
+    ${canWritePosts() && !P.editing ? `<button class="btn" onclick="mlNewPost()">✏️ Viết bài mới</button>` : ''}</div>
+    ${msgBox()}${P.editing ? postEditor() : ''}
+    ${P.list === null ? '<div class="empty">Đang tải bài viết…</div>' : list.length ? list.map(postCard).join('') : `<div class="empty">Chưa có bài viết nào.${canWritePosts() ? ' Bấm “Viết bài mới” để đăng bài đầu tiên.' : ''}</div>`}
+    ${!A.user ? '<p class="small">Một số bài chỉ hiện khi đăng nhập.</p>' : ''}</div>`;
+}
+function homePosts() {
+  const list = (P.list || []).slice(0, 3);
+  if (!list.length) return '';
+  return `<div class="sectiontitle"><h2>📰 Thông báo mới</h2><button class="btn outline" onclick="mlGo('posts')">Xem tất cả →</button></div>
+    <div class="ml-homeposts">${list.map(p => `<article class="panel ml-homepost" role="button" tabindex="0" onclick="mlOpenPost('${esc(p.id)}')" onkeydown="if(event.key==='Enter')mlOpenPost('${esc(p.id)}')">
+      ${p.pinned ? '<span class="ml-pin">📌 Ghim</span>' : ''}<h3>${esc(p.title)}</h3>
+      <p class="small">${esc(p.authorName || '')} · ${fmtTime(tsToMs(p.createdAt))}${p.className ? ` · Lớp ${esc(p.className)}` : ''}</p>
+      <p class="ml-snippet">${esc(String(p.body || '').replace(/\\\(|\\\)|\\\[|\\\]/g, '').slice(0, 140))}${String(p.body || '').length > 140 ? '…' : ''}</p></article>`).join('')}</div>`;
+}
+window.mlOpenPost = id => { P.expanded.add(id); mlGo('posts'); setTimeout(() => document.getElementById('post-' + id)?.scrollIntoView({ block: 'start' }), 50); };
+window.mlTogglePost = id => { P.expanded.has(id) ? P.expanded.delete(id) : P.expanded.add(id); rerender(); };
+window.mlNewPost = () => { A.msg = null; P.editing = 'new'; rerender(); document.getElementById('ml-post-editor')?.scrollIntoView({ block: 'center' }); };
+window.mlEditPost = id => { A.msg = null; P.editing = id; rerender(); document.getElementById('ml-post-editor')?.scrollIntoView({ block: 'center' }); };
+window.mlCancelPost = () => { P.editing = null; rerender(); };
+window.mlSavePost = async ev => {
+  ev.preventDefault();
+  if (!canWritePosts()) return;
+  const f = ev.target;
+  const imageUrl = f.imageUrl.value.trim();
+  if (imageUrl && !/^https:\/\//.test(imageUrl)) { setMsg('err', 'Link ảnh phải bắt đầu bằng https://'); rerender(); return; }
+  const data = {
+    title: f.title.value.trim(), body: f.body.value.replace(/\s+$/, ''), audience: f.audience.value === 'members' ? 'members' : 'public',
+    className: f.className.value.trim(), imageUrl, updatedAt: serverTimestamp()
+  };
+  if (!data.title || !data.body.trim()) { setMsg('err', 'Cần có tiêu đề và nội dung.'); rerender(); return; }
+  P.saving = true; rerender();
+  try {
+    if (P.editing === 'new') {
+      const id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      await setDoc(doc(db, 'posts', id), { ...data, pinned: isAdmin() && !!f.pinned?.checked, authorUid: A.user.uid,
+        authorName: A.user.displayName || A.user.username, authorRole: A.user.role, createdAt: serverTimestamp() });
+      setMsg('ok', 'Đã đăng bài “' + data.title + '”.');
+    } else {
+      if (isAdmin()) data.pinned = !!f.pinned?.checked;
+      await updateDoc(doc(db, 'posts', P.editing), data);
+      setMsg('ok', 'Đã lưu bài “' + data.title + '”.');
+    }
+    P.editing = null; P.list = null; P.saving = false;
+    await loadPosts();
+  } catch (e) { P.saving = false; setMsg('err', 'Không lưu được: ' + errText(e)); rerender(); }
+};
+window.mlDeletePost = async id => {
+  const p = (P.list || []).find(x => x.id === id);
+  if (!p || !canEditPost(p)) return;
+  if (!confirm(`Xóa bài “${p.title}”? Không thể hoàn tác.`)) return;
+  try { await deleteDoc(doc(db, 'posts', id)); P.list = P.list.filter(x => x.id !== id); setMsg('ok', 'Đã xóa bài “' + p.title + '”.'); }
+  catch (e) { setMsg('err', 'Không xóa được: ' + errText(e)); }
+  rerender();
+};
+
 function renderPage(tab) {
   if (tab === 'login') return renderLogin();
   if (tab === 'account') return renderAccount();
   if (tab === 'manage') return renderManage();
+  if (tab === 'posts') return renderPosts();
   return '';
 }
 
 window.MLAuth = {
-  pages: ['login', 'account', 'manage'],
+  pages: ['login', 'account', 'manage', 'posts'],
+  homePosts,
   get user() { return A.user; },
   configured,
   navButtons, renderPage, onRecord,
