@@ -2619,7 +2619,13 @@ window.MATHLINGO_DATA = {
         "description": ""
       }
     ],
-    "3": [],
+    "3": [
+      {
+        "title": "Lesson 8.  Grouped data and frequency distribution",
+        "url": "https://youtu.be/r2tGsRYLIQo",
+        "description": ""
+      },
+    ],
     "4": [],
     "5": []
   }
