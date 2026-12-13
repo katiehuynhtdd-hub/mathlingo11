@@ -543,7 +543,7 @@ window.MATHLINGO_DATA = {
       "vi": "Công bội",
       "def": "The fixed number used to multiply each term.",
       "ex": "The common ratio of 2, 4, 8 is 2.",
-       "ipa": "/ˈkɒm.ən ˈreɪ.ʃi.əʊ /"
+      "ipa": "/ˈkɒm.ən ˈreɪ.ʃi.əʊ /"
     },
     {
       "id": 103,
@@ -660,7 +660,7 @@ window.MATHLINGO_DATA = {
       "vi": "Hình học không gian",
       "def": "The English term for “Hình học không gian” in mathematics.",
       "ex": "Find “Solid geometry” in an English mathematics question.",
-       "ipa": "/ˈsɒlɪd dʒiˈɒmətri/"
+      "ipa": "/ˈsɒlɪd dʒiˈɒmətri/"
     },
     {
       "id": 133,
@@ -1978,6 +1978,326 @@ window.MATHLINGO_DATA = {
       "answer": null,
       "ex": "\\([a;b)\\) means \\(a\\le x<b\\). A value equal to \\(b\\) belongs to the next class \\([b;c)\\).",
       "title": "Math Practice"
+    },
+    {
+      "id": 30020,
+      "chapter": 4,
+      "kind": "meaning",
+      "q": "What is the Vietnamese meaning of \"line of intersection of two planes\"?",
+      "vi": "",
+      "options": [
+        "giao tuyến của hai mặt phẳng",
+        "giao điểm của hai đường thẳng",
+        "đường vuông góc chung",
+        "tiếp tuyến của mặt phẳng"
+      ],
+      "correct": 0,
+      "answer": null,
+      "ex": "",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30021,
+      "chapter": 4,
+      "kind": "meaning",
+      "q": "What is the Vietnamese meaning of \"lateral face\"?",
+      "vi": "",
+      "options": [
+        "mặt phẳng đối xứng",
+        "mặt bên",
+        "mặt đáy",
+        "thiết diện"
+      ],
+      "correct": 1,
+      "answer": null,
+      "ex": "",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30022,
+      "chapter": 4,
+      "kind": "meaning",
+      "q": "What is the Vietnamese meaning of \"two intersecting planes\"?",
+      "vi": "",
+      "options": [
+        "hai mặt phẳng cắt nhau",
+        "hai mặt phẳng song song",
+        "hai mặt phẳng trùng nhau",
+        "hai mặt phẳng vuông góc"
+      ],
+      "correct": 0,
+      "answer": null,
+      "ex": "",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30023,
+      "chapter": 4,
+      "kind": "meaning",
+      "q": "Points that all lie within the exact same single plane are called:\n",
+      "vi": "",
+      "options": [
+        "collinear points",
+        "coplanar points",
+        "skew points",
+        "vertices"
+      ],
+      "correct": 1,
+      "answer": null,
+      "ex": "",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30024,
+      "chapter": 4,
+      "kind": "meaning",
+      "q": "Two distinct straight lines that lie in the same plane and never intersect are:\n",
+      "vi": "",
+      "options": [
+        "skew lines",
+        "coincident lines",
+        "parallel lines",
+        "intersecting lines"
+      ],
+      "correct": 2,
+      "answer": null,
+      "ex": "",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30025,
+      "chapter": 4,
+      "kind": "tf",
+      "q": "Skew lines are two lines that lie in the same plane and never intersect.",
+      "vi": "",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "answer": null,
+      "ex": "",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30026,
+      "chapter": 4,
+      "kind": "tf",
+      "q": "Any three distinct points in space always determine a unique plane.\" \n",
+      "vi": "",
+      "options": [
+        "TRUE",
+        "FALSE"
+      ],
+      "correct": 0,
+      "answer": null,
+      "ex": "Three distinct points determine a unique plane if and only if they are non-collinear (do not lie on the same straight line). If they are collinear, infinitely many planes pass through them. ",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30027,
+      "chapter": 4,
+      "kind": "tf",
+      "q": "Under a parallel projection, two parallel lines (not parallel to the direction of projection) can be projected into two intersecting lines.",
+      "vi": "",
+      "options": [
+        "TRUE",
+        "FALSE"
+      ],
+      "correct": 1,
+      "answer": null,
+      "ex": "A fundamental property of parallel projection is that it preserves parallelism: the images of two parallel lines (not parallel to the direction of projection) are either two parallel lines or two coincident lines, never intersecting lines. ",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30028,
+      "chapter": 4,
+      "kind": "short",
+      "q": "How many non-collinear points are needed to uniquely determine a plane?",
+      "vi": "",
+      "options": [],
+      "correct": 0,
+      "answer": "3",
+      "ex": "",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30029,
+      "chapter": 4,
+      "kind": "short",
+      "q": "How many triangular faces does a tetrahedron have?",
+      "vi": "",
+      "options": [],
+      "correct": 0,
+      "answer": "4",
+      "ex": "",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30030,
+      "chapter": 5,
+      "kind": "meaning",
+      "q": "What is the Vietnamese meaning of “sequence with a limit of zero”?\n",
+      "vi": "",
+      "options": [
+        "dãy số có giới hạn vô cực",
+        "dãy số không đổi",
+        "dãy số có giới hạn là 0",
+        "dãy số đơn điệu"
+      ],
+      "correct": 2,
+      "answer": null,
+      "ex": "",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30031,
+      "chapter": 5,
+      "kind": "meaning",
+      "q": "What is the Vietnamese meaning of “limit laws for sequences”?\n",
+      "vi": "",
+      "options": [
+        "định lí kẹp",
+        "định lí giá trị trung gian",
+        "các phép toán giới hạn của dãy số",
+        "công thức số hạng tổng quát"
+      ],
+      "correct": 2,
+      "answer": null,
+      "ex": "",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30032,
+      "chapter": 5,
+      "kind": "meaning",
+      "q": "What is the Vietnamese meaning of “one-sided limit”?\n",
+      "vi": "",
+      "options": [
+        "giới hạn hai phía",
+        "giới hạn một phía",
+        "giới hạn tại vô cực",
+        "tiệm cận đứng"
+      ],
+      "correct": 1,
+      "answer": null,
+      "ex": "",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30033,
+      "chapter": 5,
+      "kind": "meaning",
+      "q": "A geometric progression whose common ratio satisfies the condition \\(|q| < 1\\)” is an:\n",
+      "vi": "",
+      "options": [
+        "arithmetic progression",
+        "unbounded sequence",
+        "alternating series",
+        "infinite decreasing geometric progression"
+      ],
+      "correct": 3,
+      "answer": null,
+      "ex": "",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30034,
+      "chapter": 5,
+      "kind": "meaning",
+      "q": "Complete the sentence: “Because \\(\\lim_{n \\to +\\infty} \\frac{1}{n} = 0\\), the sequence \\(\\left(\\frac{1}{n}\\right)\\) is classified as a _______.”\n",
+      "vi": "",
+      "options": [
+        "sequence with an infinite limit",
+        "sequence with a limit of zero",
+        "constant sequence",
+        "diverging progression"
+      ],
+      "correct": 1,
+      "answer": null,
+      "ex": "",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30035,
+      "chapter": 5,
+      "kind": "tf",
+      "q": "A geometric progression with \\(u_1 \\neq 0\\) has a finite sum if and only if its common ratio satisfies \\(|q| < 1\\).",
+      "vi": "",
+      "options": [
+        "TRUE",
+        "FALSE"
+      ],
+      "correct": 0,
+      "answer": null,
+      "ex": "When \\(u_1 \\neq 0\\) and \\(|q| < 1\\), the terms decrease toward \\(0\\), forming an infinite decreasing geometric progression whose sum is finite: \\(S = \\frac{u_1}{1 - q}\\). If \\(|q| \\geq 1\\), the series diverges.\nGiải thích: Khi \\(u_1 \\neq 0\\) và \\(|q| < 1\\), các số hạng giảm dần về \\(0\\), tạo thành cấp số nhân lùi vô hạn có tổng hữu hạn: \\(S = \\frac{u_1}{1 - q}\\). Nếu \\(|q| \\geq 1\\), tổng sẽ phân kỳ.\n",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30036,
+      "chapter": 5,
+      "kind": "tf",
+      "q": "If a function \\(f(x)\\) is defined at \\(x_0\\), it is automatically continuous at \\(x_0\\).”\n\n",
+      "vi": "",
+      "options": [
+        "TRUE",
+        "FALSE"
+      ],
+      "correct": 1,
+      "answer": null,
+      "ex": "Explanation: Being defined at \\(x_0\\) is only the first condition. Continuity at \\(x_0\\) strictly requires that the limit \\(\\lim_{x \\to x_0} f(x)\\) exists and matches the function value: \\(\\lim_{x \\to x_0} f(x) = f(x_0)\\).\nGiải thích: Xác định tại \\(x_0\\) mới chỉ là điều kiện đầu tiên. Để liên tục tại \\(x_0\\), bắt buộc phải có giới hạn \\(\\lim_{x \\to x_0} f(x)\\) tồn tại và bằng đúng giá trị hàm số: \\(\\lim_{x \\to x_0} f(x) = f(x_0)\\).\n",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30037,
+      "chapter": 5,
+      "kind": "tf",
+      "q": "Under the Intermediate Value Theorem, if \\(f(x)\\) is continuous on \\([a; b]\\) and \\(f(a) \\cdot f(b) > 0\\), the equation \\(f(x) = 0\\) can never have any roots in \\((a; b)\\).",
+      "vi": "",
+      "options": [
+        "TRUE",
+        "FALSE"
+      ],
+      "correct": 1,
+      "answer": null,
+      "ex": "This is a common logical trap! The theorem only guarantees at least one root when \\(f(a) \\cdot f(b) < 0\\). If \\(f(a) \\cdot f(b) > 0\\), the graph can still cross the horizontal axis an even number of times (e.g., \\(2\\) roots).\nGiải thích: Đây là bẫy logic thường gặp! Định lí chỉ khẳng định có ít nhất \\(1\\) nghiệm khi tích trái dấu \\(f(a) \\cdot f(b) < 0\\). Khi \\(f(a) \\cdot f(b) > 0\\), đồ thị vẫn có thể uốn xuống cắt trục hoành nhiều lần (chẳng hạn \\(2\\) nghiệm).\n",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30038,
+      "chapter": 5,
+      "kind": "short",
+      "q": "Find the limit of the following sequence:\n\\(\\lim_{n \\to +\\infty} \\frac{6n + 1}{2n + 3}\\)\n",
+      "vi": "",
+      "options": [],
+      "correct": 0,
+      "answer": "3",
+      "ex": "Divide the leading coefficient \\(6\\) by \\(2\\) to get \\(3\\).",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30039,
+      "chapter": 5,
+      "kind": "short",
+      "q": "Given the piecewise function:\n\\(f(x) = \\begin{cases} x + a & \\text{if } x \\ge 2 \\\\ 2x + b & \\text{if } x < 2 \\end{cases}\\)\nKnowing that the function is continuous at \\(x = 2\\), find the value of \\(a - b\\).\n",
+      "vi": "",
+      "options": [],
+      "correct": 0,
+      "answer": "2",
+      "ex": "\nExplanation: For \\(f(x)\\) to be continuous at \\(x = 2\\), we must have \\(2 + a = 2(2) + b \\iff 2 + a = 4 + b \\implies a - b = 4 - 2 = 2\\).\nGiải thích: Để hàm số liên tục tại \\(x = 2\\) thì \\(2 + a = 2(2) + b \\iff 2 + a = 4 + b \\implies a - b = 4 - 2 = 2\\).\n",
+      "title": "Math Practice"
+    },
+    {
+      "id": 30040,
+      "chapter": 5,
+      "kind": "short",
+      "q": "A square piece of paper has an area of \\(16\\text{ cm}^2\\). At each step, a student cuts the remaining piece in half and colors one of the halves. If this process continues infinitely, find the total area (in \\(\\text{cm}^2\\)) of all the colored pieces.",
+      "vi": "",
+      "options": [],
+      "correct": 0,
+      "answer": "16",
+      "ex": "The areas of the colored pieces at each step form an infinite decreasing geometric progression: \\(8, 4, 2, 1, \\dots\\) with first term \\(u_1 = 8\\) and common ratio \\(q = \\frac{1}{2}\\) (\\(|q| < 1\\)).\nThe total colored area is \\(S = \\frac{u_1}{1 - q} = \\frac{8}{1 - \\frac{1}{2}} = 16\\text{ cm}^2\\).\nGiải thích:\nDiện tích các phần được tô màu ở mỗi bước tạo thành một cấp số nhân lùi vô hạn: \\(8, 4, 2, 1, \\dots\\) có số hạng đầu \\(u_1 = 8\\) và công bội \\(q = \\frac{1}{2}\\) (\\(|q| < 1\\)).\nTổng diện tích được tô màu là \\(S = \\frac{u_1}{1 - q} = \\frac{8}{1 - \\frac{1}{2}} = 16\\text{ cm}^2\\).\n",
+      "title": "Math Practice"
     }
   ],
   "chapter2": {
@@ -2553,7 +2873,54 @@ window.MATHLINGO_DATA = {
         "image": "fun-perspective.png"
       }
     ],
-    "5": []
+    "5": [
+      {
+        "title": "Zeno’s Paradox & The Race with the Tortoise (Nghịch lý Zeno và Cuộc chạy đua với Rùa)",
+        "image": "zeno-tortoise.png",
+        "body": [
+          "Mathematical Principle: In the 5th century BC, the philosopher Zeno argued that the swift warrior Achilles could never overtake a slow tortoise given a head start. To pass the tortoise, Achilles must first reach its starting point, by which time the tortoise has moved ahead, creating an infinite series of intervals:",
+          "\\(S = 100 + 10 + 1 + 0.1 + \\dots = \\sum_{n=0}^{+\\infty} 100 \\cdot (0.1)^n\\)",
+          "Meaning of Parameters:",
+          "- First term (\\(u_1 = 100\\)): The initial head start given to the tortoise.",
+          "- Common ratio (\\(q = 0.1 < 1\\)): The shrinking distance ratio between stages.",
+          "Real-World Applications:",
+          "Limits resolved what ancient philosophy could not! Because \\(|q| < 1\\), this is an infinite decreasing geometric progression. The infinite number of steps takes a finite total distance:",
+          "\\(S = \\frac{u_1}{1 - q} = \\frac{100}{1 - 0.1} = \\frac{1000}{9} \\approx 111.11\\text{ meters}\\)",
+          "This proof established the foundation for differential calculus, modern mechanics, and motion rendering in video games."
+        ]
+      },
+      {
+        "title": "Terminal Velocity in Skydiving & Aerodynamics (Vận tốc rơi cực hạn trong Nhảy dù & Khí động học)",
+        "image": "terminal-velocity.png",
+        "body": [
+          "Mathematical Principle: When a skydiver jumps from an airplane, gravity accelerates the body downward, while aerodynamic drag acts in the opposite direction. The downward speed after \\(t\\) seconds is modeled by:",
+          "\\(v(t) = \\frac{60t}{t + 1}\\text{ (m/s)}\\)",
+          "Meaning of Parameters:",
+          "- Time (\\(t \\to +\\infty\\)): Falling duration expanding toward infinity.",
+          "- Horizontal asymptote (\\(v_{\\text{term}}\\)): The limiting speed where drag force exactly balances weight.",
+          "Real-World Applications:",
+          "As time progresses, evaluating the finite limit at infinity yields:",
+          "\\(\\lim_{t \\to +\\infty} v(t) = \\lim_{t \\to +\\infty} \\frac{60t}{t + 1} = 60\\text{ m/s } (\\approx 216\\text{ km/h})\\)",
+          "- Skydiving safety: Skydivers know they will not accelerate forever; they hit a stable ceiling speed of \\(60\\text{ m/s}\\) before opening parachutes.",
+          "- Raindrops in nature: Without air resistance and limits at infinity, raindrops falling from \\(2000\\text{ m}\\) would hit the ground at bullet speed (\\(\\approx 700\\text{ km/h}\\)), destroying crops and injuring humans! Thanks to terminal velocity limits, raindrops top out at only \\(9\\text{ m/s}\\)."
+        ]
+      },
+      {
+        "title": "Pharmacokinetics & Blood Drug Concentration ",
+        "image": "drug-concentration.png",
+        "body": [
+          "Mathematical Principle: After a patient receives medication via intravenous infusion, the concentration of the therapeutic agent in the bloodstream over time \\(t\\) (in hours) is described by a rational function:",
+          "\\(C(t) = \\frac{50t}{t + 2}\\text{ (mg/L)}\\)",
+          "Meaning of Parameters:",
+          "- \\(C(t)\\): Blood concentration of the active drug.",
+          "- Variable (\\(t \\to +\\infty\\)): Long-term continuous infusion duration.",
+          "Real-World Applications:",
+          "Evaluating the limit:",
+          "\\(\\lim_{t \\to +\\infty} C(t) = \\lim_{t \\to +\\infty} \\frac{50t}{t + 2} = 50\\text{ mg/L}\\)",
+          "- Therapeutic window control: Medical doctors rely on this limit at infinity to guarantee that drug accumulation reaches a stable plateau (\\(50\\text{ mg/L}\\)) that lies inside the safe \"therapeutic window\"—high enough to eradicate bacteria, but below toxic overdose levels."
+        ]
+      }
+    ]
   },
   "videos": {
     "1": [
@@ -2630,7 +2997,7 @@ window.MATHLINGO_DATA = {
         "title": "Lesson 8.  Grouped data and frequency distribution",
         "url": "https://youtu.be/r2tGsRYLIQo",
         "description": ""
-      },
+      }
     ],
     "4": [],
     "5": []
