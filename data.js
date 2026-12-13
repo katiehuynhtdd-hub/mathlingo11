@@ -479,7 +479,8 @@ window.MATHLINGO_DATA = {
       "en": "Bounded sequence",
       "vi": "Dãy số bị chặn",
       "def": "A sequence \\((u_n)\\) is called a bounded sequence if it is both bounded above and bounded below. \\[\n\\boxed{\\exists\\,m,M:\nm\\le u_n\\le M,\\quad \\forall n\\in\\mathbb N^*.}\n\\]",
-      "ex": "\\[\n0<u_n=\\frac1n\\le1\\quad \\forall n\\in\\mathbb N^*,\n\\]The sequence \\((u_n)\\) is bounded."
+      "ex": "\\[\n0<u_n=\\frac1n\\le1\\quad \\forall n\\in\\mathbb N^*,\n\\]The sequence \\((u_n)\\) is bounded.",
+      "ipa": "/ˈbaʊndɪd ˈsiːkwəns/"
     },
     {
       "id": 83,
@@ -532,7 +533,8 @@ window.MATHLINGO_DATA = {
       "en": "Geometric sequence (geometric progression)",
       "vi": "Cấp số nhân",
       "def": "A sequence where each term is multiplied by a fixed ratio.",
-      "ex": "3, 6, 12, 24 is a geometric sequence."
+      "ex": "3, 6, 12, 24 is a geometric sequence."，
+      "ipa": "/ˌdʒiːəˈmetrɪk ˈsiːkwəns /"
     },
     {
       "id": 94,
@@ -540,7 +542,8 @@ window.MATHLINGO_DATA = {
       "en": "Common ratio",
       "vi": "Công bội",
       "def": "The fixed number used to multiply each term.",
-      "ex": "The common ratio of 2, 4, 8 is 2."
+      "ex": "The common ratio of 2, 4, 8 is 2."，
+       "ipa": "/ˈkɒm.ən ˈreɪ.ʃi.əʊ /"
     },
     {
       "id": 103,
@@ -656,7 +659,8 @@ window.MATHLINGO_DATA = {
       "en": "Solid geometry",
       "vi": "Hình học không gian",
       "def": "The English term for “Hình học không gian” in mathematics.",
-      "ex": "Find “Solid geometry” in an English mathematics question."
+      "ex": "Find “Solid geometry” in an English mathematics question."，
+       "ipa": "/ˈsɒlɪd dʒiˈɒmətri/"
     },
     {
       "id": 133,
@@ -691,7 +695,8 @@ window.MATHLINGO_DATA = {
       "en": "Point of intersection",
       "vi": "Giao điểm",
       "def": "The English term for “Giao điểm” in mathematics.",
-      "ex": "Find “Point of intersection” in an English mathematics question."
+      "ex": "Find “Point of intersection” in an English mathematics question.",
+      "ipa": "/pɔɪnt əv ˌɪntərˈsɛkʃn/"
     },
     {
       "id": 142,
@@ -744,7 +749,8 @@ window.MATHLINGO_DATA = {
       "en": "Base",
       "vi": "Đáy, mặt đáy",
       "def": "A base is a face of a solid figure, such as a prism or pyramid, that is designated as its bottom or reference face.",
-      "ex": "ABCD is the base of pyramid S.ABCD."
+      "ex": "ABCD is the base of pyramid S.ABCD.",
+      "ipa": "/beɪs/"
     },
     {
       "id": 151,
