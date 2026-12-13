@@ -533,7 +533,7 @@ window.MATHLINGO_DATA = {
       "en": "Geometric sequence (geometric progression)",
       "vi": "Cấp số nhân",
       "def": "A sequence where each term is multiplied by a fixed ratio.",
-      "ex": "3, 6, 12, 24 is a geometric sequence."，
+      "ex": "3, 6, 12, 24 is a geometric sequence.",
       "ipa": "/ˌdʒiːəˈmetrɪk ˈsiːkwəns /"
     },
     {
@@ -542,7 +542,7 @@ window.MATHLINGO_DATA = {
       "en": "Common ratio",
       "vi": "Công bội",
       "def": "The fixed number used to multiply each term.",
-      "ex": "The common ratio of 2, 4, 8 is 2."，
+      "ex": "The common ratio of 2, 4, 8 is 2.",
        "ipa": "/ˈkɒm.ən ˈreɪ.ʃi.əʊ /"
     },
     {
@@ -659,7 +659,7 @@ window.MATHLINGO_DATA = {
       "en": "Solid geometry",
       "vi": "Hình học không gian",
       "def": "The English term for “Hình học không gian” in mathematics.",
-      "ex": "Find “Solid geometry” in an English mathematics question."，
+      "ex": "Find “Solid geometry” in an English mathematics question.",
        "ipa": "/ˈsɒlɪd dʒiˈɒmətri/"
     },
     {
